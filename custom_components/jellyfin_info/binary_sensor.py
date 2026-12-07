@@ -117,11 +117,9 @@ class JellyfinSessionBinarySensor(CoordinatorEntity[JellyfinCoordinator], Binary
             return None
 
     def _get_image_url(self, item_id: str, variant: str = "Primary") -> str:
-        url: str
-        if self.coordinator.data.system.get("LocalAddress"):
-            url = f"https://{self.coordinator.data.system.get("LocalAddress")}"
-        else:
-            url = self.coordinator.server_url
+        url = self.coordinator.data.system.get("LocalAddress", self.coordinator.server_url)
+        if not url.startswith("http"):
+            url = f"https://{url}"
         return url + f"/Items/{item_id}/Images/{variant}?fillHeight=600&fillWidth=600&quality=95"
 
     @property
